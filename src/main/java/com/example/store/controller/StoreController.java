@@ -2,6 +2,10 @@ package com.example.store.controller;
 
 import com.example.store.model.Store;
 import com.example.store.service.StoreService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -22,9 +26,9 @@ public class StoreController {
     // Handles HTTP POST requests to add a new store.
     // POST: Add a new store
     @PostMapping
-    public ResponseEntity<String> addStore(@RequestBody Store store) {
+    public ResponseEntity<String> addStore(@Valid @RequestBody Store store) {
         storeService.addStore(store);
-        return ResponseEntity.ok("Store added successfully!");
+        return ResponseEntity.status(HttpStatus.CREATED).body("Store added successfully!");
     }
 
     // Handles HTTP GET requests to retrieve all stores.

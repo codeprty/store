@@ -1,15 +1,22 @@
 package com.example.store.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+
 import java.util.Arrays;
 
 public class Store {
 
+	@NotBlank
     private String name;
 
+	@NotBlank
     @JsonProperty("phone_number") // field name used in the brief
     private String phoneNumber;
 
+	@NotEmpty
     private String[] localities = new String[0];
 
     public String getName() { return name; }
